@@ -1,0 +1,38 @@
+# Media wording for the mini software-delivery library (a project supplies its own file; the engine code is unchanged).
+industries:
+  - {key: software_devtools, keywords: [software, developer, release, code], showcase: "x", watch_out: "x", assets: [architecture_diagram, results_chart, day_timeline]}
+default_assets: [results_chart, architecture_diagram, day_timeline]
+assets:
+  roi_money_pattern: 'lakh|crore|INR|USD|EUR'
+  chart_kpis: [K1]
+  stage_labels: {baseline: "Start of pilot", final: "End of pilot", latest: "Latest period"}
+  latest_pattern: 'latest'
+  chart:
+    title: "Lead time, before and after"
+    subtitle: "Calculated from the delivery pipeline export. One panel per measure."
+    status_prefix: "Pilot target: "
+    footer: "Chart of verified numbers. Status is from the signed certificate."
+    omitted_note: "(see the results sheet)"
+    reader: "buyer"
+  architecture:
+    title: "The release path"
+    reader: "gatekeeper"
+    footer: "Illustration: a generic redrawn diagram."
+    boundary: {x: 0.2, y: 1.0, w: 11.4, h: 3.8, label: "Delivery pipeline", label_x: 0.4, label_y: 4.5}
+    nodes:
+      - {key: merge, required: true, pattern: 'merge', title: "Code merged", sub: "starts the clock", x: 0.5, y: 2.2, w: 2.4, h: 1.3}
+      - {key: tests, pattern: 'test runners', title: "Test runners", sub: "run on every change", x: 4.5, y: 2.2, w: 2.4, h: 1.3}
+      - {key: prod, pattern: 'production', title: "Production", sub: "stops the clock", x: 8.6, y: 2.2, w: 2.4, h: 1.3}
+    edges:
+      - {from: merge, to: tests}
+      - {from: tests, to: prod}
+  day:
+    title: "A release, step by step"
+    reader: "user"
+    footer: "Illustration: a schematic of the process."
+    steps:
+      - {key: merge, icon: lens, pattern: 'merge', caption: "A developer merges a change"}
+      - {key: tests, icon: screen, pattern: 'test runners', caption: "The test runners check it"}
+      - {key: freeze, icon: phone, pattern: 'change freeze', caption: "No change freeze holds it back"}
+      - {key: ship, icon: check, pattern: 'accepted', caption: "It ships and the pilot is accepted"}
+    annotations: []

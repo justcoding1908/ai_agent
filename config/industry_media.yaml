@@ -1,0 +1,81 @@
+# Industry -> media rule table (from the assignment brief) plus the wording of each asset for THIS project.
+# The engine picks the industry row whose keywords best match the client descriptor and the vendor profile, then builds that
+# row's assets. Builders: roi_calculator, day_timeline, architecture_diagram, results_chart. A project overrides this file
+# (project.yaml: media_config) with its own wording; nothing project-specific lives in the code.
+industries:
+  - key: manufacturing_industrial
+    keywords: [manufactur, plant, factory, cement, steel, mill, industrial, production, shop floor]
+    showcase: "ROI calculator the reader fills with their own plant numbers; a day-on-the-line illustration; a generic redrawn architecture; a before-and-after results chart"
+    watch_out: "uniforms, machine nameplates, signboards, plant layouts"
+    assets: [roi_calculator, day_timeline, architecture_diagram, results_chart]
+  - key: software_devtools
+    keywords: [software, developer, devops, saas, repository, release, code]
+    showcase: "generic redrawn architecture; before-and-after chart of release time or incidents; a code-change walkthrough"
+    watch_out: "repository names, URLs, real data on screen"
+    assets: [architecture_diagram, results_chart, day_timeline, roi_calculator]
+  - key: ai_data_services
+    keywords: [annotation, labelling, labeling, data services, synthetic, dataset]
+    showcase: "process diagram; quality funnel; gallery of synthetic sample work"
+    watch_out: "the client's own data in any sample"
+    assets: [architecture_diagram, results_chart, roi_calculator]
+  - key: government_public
+    keywords: [government, public sector, ministry, department, tender, municipal]
+    showcase: "milestone timeline; compliance table; scale without locations"
+    watch_out: "tender numbers, department names"
+    assets: [day_timeline, results_chart, architecture_diagram]
+  - key: healthcare_regulated
+    keywords: [hospital, patient, clinical, healthcare, pharma, regulated]
+    showcase: "compliance timeline; a care journey with no patient data"
+    watch_out: "anything traceable to a patient or hospital"
+    assets: [day_timeline, architecture_diagram, results_chart]
+default_assets: [results_chart, architecture_diagram, day_timeline]
+
+assets:
+  roi_money_pattern: 'lakh|crore|INR|rupee|USD|EUR|GBP|^L$|^Cr$|₹'     # a card whose cited values are money feeds the calculator's example
+  chart_kpis: [K1, K2, K3, K4]
+  stage_labels: {baseline: "Start of pilot", final: "End of pilot", latest: "Latest period"}
+  latest_pattern: 'latest|post-|current|last \d+ available'                 # label of the measurement that means "latest available period"
+
+  chart:
+    title: "Results, step by step"
+    subtitle: "Every figure is calculated from the project's own camera data. One panel per measure, each on its own scale."
+    status_prefix: "Pilot target: "
+    footer: "Chart of verified numbers. Pilot targets and status are from the signed certificate; the working is in the results sheet."
+    omitted_note: "(the calculated value does not reproduce the signed figure; see the results sheet)"
+    reader: "buyer and gatekeeper"
+
+  # Drawn only if a ledger fact matches the node's pattern (then the fact is cited in the manifest).
+  architecture:
+    title: "How the system is deployed"
+    reader: "gatekeeper"
+    footer: "Illustration: a generic redrawn diagram, not the client's own drawing. No addresses, names or locations."
+    boundary: {x: 3.0, y: 0.55, w: 5.9, h: 4.6, label: "Inside the plant network", label_x: 3.2, label_y: 4.9}
+    nodes:
+      - {key: cameras, pattern: 'existing (CCTV )?cameras|cannot replace cameras|without replac', title: "Existing cameras", sub: "no camera replaced", x: 0.3, y: 2.6, w: 2.2, h: 1.2}
+      - {key: edge, required: true, pattern: 'edge (GPU )?servers?|on-?prem', title: "Edge servers", sub: "video is processed here", x: 3.5, y: 2.9, w: 2.2, h: 1.3}
+      - {key: console, pattern: 'console', title: "Alert console", sub: "photos stay on this screen", x: 6.3, y: 2.9, w: 2.2, h: 1.3}
+      - {key: text_only, pattern: 'text[- ]only', title: "Area in-charge", sub: "text-only alert, no image", x: 9.4, y: 2.9, w: 2.3, h: 1.3}
+      - {key: jump_host, pattern: 'jump host', title: "Jump host", sub: "remote sessions recorded", x: 3.5, y: 1.0, w: 2.2, h: 1.2}
+      - {key: vendor, pattern: 'jump host', title: "Vendor support", sub: "remote, approved per session", x: 0.3, y: 1.0, w: 2.2, h: 1.2}
+      - {key: no_egress, pattern: 'no (internet )?egress|nothing goes to cloud|no internet', title: "No internet egress", sub: "nothing leaves the network", x: 6.3, y: 1.0, w: 2.2, h: 1.2, style: plain}
+      - {key: face_removed, pattern: 'face module', title: "Face recognition", sub: "removed from the software", x: 9.4, y: 1.0, w: 2.3, h: 1.2, style: plain}
+    edges:
+      - {from: cameras, to: edge}
+      - {from: edge, to: console}
+      - {from: console, to: text_only}
+      - {from: vendor, to: jump_host, style: dashed}
+      - {from: jump_host, to: edge, style: dashed}
+
+  day:
+    title: "A normal day on the line"
+    reader: "user (plant manager, engineers, operators)"
+    footer: "Illustration: a schematic of the process. No people, uniforms, logos or places are shown."
+    steps:
+      - {key: sees, icon: lens, pattern: 'helmet|vest', caption: "A camera spots a missing helmet or vest"}
+      - {key: alert, icon: phone, pattern: 'text[- ]only|whatsapp', caption: "A text-only alert reaches the area in-charge"}
+      - {key: check, icon: screen, pattern: 'snapshot|photo', caption: "The in-charge checks the photo on the plant-network console"}
+      - {key: close, icon: check, pattern: 'proof, not punishment|gang leader', caption: "The alert is closed: the team sees proof, not punishment"}
+      - {key: review, icon: bars, pattern: 'false alarm', caption: "The client's own team samples alerts to check for false alarms"}
+    annotations:
+      - {step: check, kpi: K3, pick: latest, prefix: "Median acknowledgement, latest period"}
+      - {step: review, kpi: K4, pick: final, prefix: "False alarms, last two pilot weeks"}

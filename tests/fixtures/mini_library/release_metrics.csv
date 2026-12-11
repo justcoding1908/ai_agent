@@ -1,0 +1,17 @@
+week_start,team,median_lead_hours,deploys,source
+2026-02-02,alpha,100,3,pipeline export
+2026-02-02,beta,105,2,pipeline export
+2026-02-09,alpha,120,3,pipeline export
+2026-02-09,beta,115,2,pipeline export
+2026-02-16,alpha,80,4,pipeline export
+2026-02-16,beta,75,3,pipeline export
+2026-02-23,alpha,60,5,pipeline export
+2026-02-23,beta,62,4,pipeline export
+2026-03-02,alpha,40,6,pipeline export
+2026-03-02,beta,40,5,pipeline export
+2026-03-09,alpha,40,6,pipeline export
+2026-03-09,beta,40,6,pipeline export
+2026-03-16,alpha,40,7,pipeline export
+2026-03-16,beta,40,6,pipeline export
+2026-03-23,alpha,40,7,pipeline export
+2026-03-23,beta,40,7,pipeline export

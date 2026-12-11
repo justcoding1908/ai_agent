@@ -1,0 +1,12 @@
+# secrets
+.env
+# confidential project inputs and every run artefact: never commit
+library/
+runs/
+outbox/
+uploads/
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

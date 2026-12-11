@@ -1,0 +1,34 @@
+# Conflict ranking (lower = more trusted): signed requirements > recomputed raw data > signed certificate >
+# meeting statement > vendor sales material. Applied to a fact through the source type of the file it came from.
+rank:
+  contract_clause: 1
+  requirements_doc: 1
+  change_request: 1
+  purchase_order: 2
+  metrics_export: 2        # raw data exports (recomputed by calc.py)
+  manual_audit_log: 2
+  incident_register: 2
+  invoice_ledger: 2
+  project_tracker: 3
+  acceptance_certificate: 3
+  incident_report: 3
+  meeting_transcript: 4
+  email_thread: 4
+  chat_export: 4
+  survey_responses: 4
+  social_post: 4
+  public_footprint: 4
+  commit_log: 3
+  changelog: 3
+  repo_readme: 3
+  eval_report: 3
+  data_dictionary: 3
+  config_file: 3
+  image: 4
+  rfq: 5
+  proposal: 5
+  vendor_profile: 5
+  sales_material: 5
+default_rank: 4
+# Raw numeric exports are not read by the LLM; their numbers come only through calc.py.
+skip_llm_types: [metrics_export, manual_audit_log]

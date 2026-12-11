@@ -1,0 +1,9 @@
+FICTIONAL TEST MATERIAL. Everything here is invented.
+
+Transcript: pilot review, Friday 27 Mar 2026
+Present: Dana Reyes (VP Engineering), Priya Nair (Platform lead), Sam Ortiz (Codeforge)
+
+[00:00:30] Sam Ortiz: Median lead time was 110 hours in the first two weeks. In the last four weeks it was 40 hours.
+[00:01:10] Dana Reyes: The target in the signed requirements is 48 hours, so K1 is met and the pilot is accepted.
+[00:02:00] Priya Nair: Part of the gain is our own removal of the change freeze and the new test runners we bought.
+[00:03:00] Dana Reyes: I would not put the cost of the test runners in any case study.

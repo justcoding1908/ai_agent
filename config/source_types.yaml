@@ -1,0 +1,51 @@
+# Content-based source-type rules used by engine/ingest.py (classify from what a file says, never from its name).
+# scope: text = search the file body (first 12k chars), header = search the first line (CSV column names).
+# A type scores one point per distinct pattern that matches; the highest score >= min wins, ties go to the earlier rule.
+rules:
+  # --- tables (matched on the CSV header row) ---
+  - {type: project_tracker,   scope: header, min: 2, any: ['planned_start', 'actual_end', 'status', 'task']}
+  - {type: invoice_ledger,    scope: header, min: 2, any: ['invoice', 'amount', 'gst', 'paid_on']}
+  - {type: survey_responses,  scope: header, min: 2, any: ['respondent', '1to5', 'comment', 'would_recommend']}
+  - {type: incident_register, scope: header, min: 2, any: ['lost_time', 'near_miss', 'first_aid', 'man_hours']}
+  - {type: manual_audit_log,  scope: header, min: 2, any: ['auditor', 'walk_time', 'people_observed', 'fully_compliant']}
+  - {type: metrics_export,    scope: header, min: 2, any: ['week_start|^date', 'avg_|median_|_min|_hours', 'source|model_version|camera']}
+
+  # --- documents (matched on the body) ---
+  - {type: contract_clause,   scope: text, min: 3, any: ['master services agreement', 'confidential information', '^\s*\d+\.\d+\s', '\bshall\b', 'terminat', 'publicity']}
+  - {type: purchase_order,    scope: text, min: 3, any: ['purchase order', '\bPO \d{6,}', 'gstin', 'vendor code', 'cost centre', '\bGRN\b']}
+  - {type: change_request,    scope: text, min: 3, any: ['change request', '^## CR-\d+', 'Raised:', 'Approved:', 'Cost:']}
+  - {type: acceptance_certificate, scope: text, min: 3, any: ['acceptance certificate', 'accepted with conditions', 'Conditions:', 'Decision:', 'Signed:']}
+  - {type: requirements_doc,  scope: text, min: 3, any: ['business requirements', 'in scope', 'stakeholders', '\bKPIs?\b', 'baseline', '## \d*\.? ?Acceptance']}
+  - {type: rfq,               scope: text, min: 3, any: ['request for quotation', 'RFQ no', 'mandatory', 'scope requirements', 'closing']}
+  - {type: proposal,          scope: text, min: 3, any: ['proposal', 'phases and pricing', 'proposed solution', 'success criteria', 'why \w+']}
+  - {type: incident_report,   scope: text, min: 3, any: ['incident report', '## cause', '## impact', 'what we changed', '## responsibility']}
+  - {type: meeting_transcript, scope: text, min: 2, any: ['^\s*\[\d\d:\d\d:\d\d\]', 'transcript', 'present:|attendees:']}
+  - {type: email_thread,      scope: text, min: 2, any: ['^\**From:\**', '^\**To:\**', '^\**Subject:\**', '^\**Date:\**']}
+  - {type: chat_export,       scope: text, min: 2, any: ['^\d\d/\d\d/\d\d, \d\d:\d\d - ', 'chat export', 'members:']}
+  - {type: social_post,       scope: text, min: 2, any: ['linkedin', 'reactions', 'comments', '#\w+ #\w+']}
+  - {type: sales_material,    scope: text, min: 2, any: ['draft notes', 'headline', 'logo', 'not reviewed', '\bTODO\b', 'slide']}
+  - {type: vendor_profile,    scope: text, min: 2, any: ['vendor profile', 'achievements', 'team on', 'deployments', 'certified|soc 2|iso 27001']}
+  - {type: public_footprint,  scope: text, min: 2, any: ['annual report', 'press release', 'public information', 'website', 'industry context']}
+  - {type: changelog,         scope: text, min: 2, any: ['changelog', '^## v\d+\.\d+', 'release v\d']}
+  - {type: commit_log,        scope: text, min: 2, any: ['git log', '^[0-9a-f]{7} \d{4}-\d\d-\d\d', 'commit']}
+  - {type: eval_report,       scope: text, min: 2, any: ['precision', 'recall', 'test set', 'evaluation']}
+  - {type: data_dictionary,   scope: text, min: 2, any: ['data dictionary', '\| Column \|', 'meaning', 'one row per']}
+  - {type: repo_readme,       scope: text, min: 2, any: ['## deploy', 'private repository', 'what runs where', 'counting rules', 'repository']}
+  - {type: library_index,     scope: text, min: 2, any: ['project library', '^## Folders', 'messy on purpose', 'hackathon']}
+
+# fallbacks by file extension when no rule scores high enough
+extension_fallback:
+  .csv: data_table
+  .tsv: data_table
+  .yaml: config_file
+  .yml: config_file
+  .json: config_file
+  .toml: config_file
+  .ini: config_file
+  .md: document
+  .txt: document
+  .png: image
+  .jpg: image
+  .jpeg: image
+  .webp: image
+  .gif: image

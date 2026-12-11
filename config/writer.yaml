@@ -1,0 +1,89 @@
+# Facts matching any pattern are never shown to the writer or the approval packager (case-insensitive regex on claim + quote).
+exclude_fact_patterns:
+  # generic: things said in confidence or withdrawn
+  - 'privately|off the record|not to be shared'
+  - "don't use any|do not use any|asked not to use|requested not to use|please don't use"
+  # project-specific (config is the only place for these): a client leader asked that this line not be used; an award
+  # nomination that named the client was submitted without approval
+  - 'gas detection|gas alarm|buzzer'
+  - 'nominat'
+
+# Excluded from the case-study writer only (the approval packager needs the contract's withdrawal terms).
+writer_only_exclude_patterns:
+  - 'withdrawn'
+
+# What each reader silently asks and fears (from the assignment brief); the writer must answer both.
+readers:
+  gatekeeper:
+    who: procurement, IT security, legal, compliance
+    silent_question: "Is this vendor safe to let in, and will I be blamed if it goes wrong?"
+    fear: a data leak, an audit finding, a vendor that disappears
+    convinced_by: certifications, how data was handled, deployment model, how risks and incidents were managed
+    format: a one-page fact sheet with evidence
+  user:
+    who: plant manager, engineers, operators, the people who live with it
+    silent_question: "Will this make my day easier, or add work and embarrass me?"
+    fear: extra work, false alarms, being replaced
+    convinced_by: a before-and-after of a normal day, how long adoption took, what the team said
+    format: a story of a day
+  buyer:
+    who: the person who signs (CXO, business head, owner)
+    silent_question: "Is it worth the money and the risk, and will it make me look good?"
+    fear: a failed project with their name on it, hidden costs
+    convinced_by: the business result in money or time, payback, a peer company like theirs, a path to scale
+    format: one headline number, one slide, an ROI view
+  champion:
+    who: the person who carries the story inside the client's company
+    silent_question: "Can I forward this to my boss?"
+    fear: being associated with an overclaim
+    convinced_by: leading indicators the audit values, credit to their own team's actions
+    format: a short forwardable note
+
+# Document jargon that must never reach a reader of publishable text (case-sensitive regex; the verifier removes the sentence).
+banned_publish_patterns:
+  - '\bBRD\b'
+  - '\bKPI K\d'
+  - '\bCR-\d+'
+  - '\bINC-\d+'
+  - '\bViewOS\b'
+  - '\bPO \d'
+
+# Jargon the writer renderer rewrites BEFORE verification so the sentence survives (regex -> replacement). Anything left is banned above.
+scrub_publish:
+  - {regex: '\bKPI K\d+:?\s*', repl: ''}
+  - {regex: '\bunder BRD section \d+', repl: 'under the signed requirements'}
+  - {regex: '\bBRD (section|v)\s*\d*(\.\d)?', repl: 'the signed requirements'}
+  - {regex: '\bCR-\d+', repl: 'the agreed change'}
+  - {regex: '\bViewOS\b', repl: 'the camera analytics'}
+
+# Project-specific exposure items found by reading the verified draft (combination risks with the client's public footprint):
+# a named capital project from a press release, and equipment counts written in words.
+scrub_publish_extra:
+  - {regex: '\b(?:(?:the |a |an )?client''s |the |an |a )?(?:second|2nd|new) weighbridge\b', repl: 'an additional truck-weighing facility'}
+  - {regex: '\b(?:\d[,\d]*|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|twenty|thirty|forty|fifty|sixty)(?:[- ](?:and )?\w+)?)\s+(?:CCTV |existing )?cameras\b', repl: 'a number of cameras'}
+  - {regex: '\b(?:(?:the )?client''s )?weighbridge(?:\s+(?:2|two))?\b', repl: 'an additional truck-weighing facility'}
+banned_publish_extra:
+  - '\bweighbridge\b'
+
+# Quotes from these source types are never used in publishable text (vernacular chat can identify people or crews).
+no_quote_source_types: [chat_export]
+
+# Words in the lead-in of a quotation that do not name a role (so they are not checked against the cited fact).
+attribution_generic_words: [plant, team, member, person, staff, someone, observed, noted, reported, said, remarked, stated, explained, commented,
+  after, before, when, while, with, from, that, this, their, there, work, crew, crews, workers, worker, user, users, also, later, then, first,
+  still, added, wrote, told, adapted, routines, ahead, shifts, shift, near, miss, alerts, alert, response, time]
+
+# Client quotes: at most this many per reader version, each under max_words words (the rest is in our own words).
+quote_limits: {per_view: 1, max_words: 20}
+
+# Checks on the finished versions. A check fails (and is logged in writer_notes.md and the run log) when `when` matches the version's
+# text but a `require` pattern does not. `when: null` always applies. Patterns are matched case-insensitively.
+view_checks:
+  - name: gate credit names the client's own actions
+    views: [buyer, champion]
+    when: 'detention|turnaround|gate'
+    require: ['truck-weighing facility', 'dispatch slot']
+  - name: user version says what still lags
+    views: [user]
+    when: null
+    require: ['night shift']

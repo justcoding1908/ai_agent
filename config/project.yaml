@@ -1,0 +1,31 @@
+# Per-project settings. Project-specific values may live here, never in engine/ or prompts/.
+library_path: library
+runs_dir: runs
+llm:
+  provider: gemini
+  model: gemini-3.5-flash   # primary; 2.5-flash is closed to new keys
+  # next-best Gemini models, tried on every key after the primary has been tried on every key
+  fallback_models: [gemini-3.7-flash]
+  # Groq (plain HTTP, no SDK) is used only for requests small enough for its per-minute token limit and with no image
+  groq: {model: openai/gpt-oss-120b, max_input_tokens: 4500, max_output_tokens: 3500}
+  # weakest routes, used only when everything above is unavailable
+  last_resort_models: [gemini-3.5-flash-lite, gemini-3.1-flash-lite]
+approvals:
+  business_days_to_reply: 10
+media_config: config/industry_media.yaml   # wording of the media assets for this project (another project supplies its own)
+gates:
+  # H1 (after results + exposure, before any writing): the delivery lead approves these files
+  h1_files: [outputs/story_spine.md, outputs/results_sheet.md, outputs/exposure_report.md]
+  # H2 (before export): the account owner approves these files; each must exist and, if listed in verified_files, be verified
+  h2_files: [outputs/case_study.md, outputs/approval_message.md, outputs/approval_sheet.md]
+  h2_optional_files: [outputs/champion_note.md]
+  media_dir: outputs/media
+  media_min: 3
+  verified_files: [outputs/case_study.md, outputs/champion_note.md, outputs/approval_message.md, outputs/approval_sheet.md]
+verifier:
+  addressed_files: [approval_message.md, approval_sheet.md]   # text addressed to the client: names allowed, refused claims may be named
+
+ui:                                   # which runs the Streamlit run box offers
+  hide_prefixes: [dev_, test_, demo_]
+  hide_contains: [DO_NOT_USE]
+  default_run: run_final

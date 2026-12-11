@@ -1,0 +1,28 @@
+# Neutral media wording for a project that has no media file of its own (e.g. a folder uploaded through the app).
+# Patterns use everyday project words, so the assets can be drawn for any industry. A project may still supply its own file.
+industries:
+  - {key: generic_project, keywords: [], showcase: "results chart; payback calculator; project timeline", watch_out: "names, places, logos", assets: [results_chart, roi_calculator, day_timeline]}
+default_assets: [results_chart, roi_calculator, day_timeline]
+assets:
+  roi_money_pattern: 'lakh|crore|INR|rupee|USD|EUR|GBP|^L$|^Cr$|₹|\$|€|£'
+  chart_kpis: []                      # empty = every usable result with calculated or signed points
+  stage_labels: {baseline: "Start", final: "End of pilot", latest: "Latest period"}
+  latest_pattern: 'latest|post-|current|last \d+ available'
+  chart:
+    title: "Results, step by step"
+    subtitle: "Every figure is calculated from the project's own data or quoted from a signed record. One panel per measure."
+    status_prefix: "Target: "
+    footer: "Chart of verified numbers. Targets and status are from the signed records; the working is in the results sheet."
+    omitted_note: "(see the results sheet)"
+    reader: "buyer and gatekeeper"
+  day:
+    title: "How the project ran"
+    reader: "user"
+    footer: "Illustration: a schematic of the project's stages. No people, logos or places are shown."
+    steps:
+      - {key: ask, icon: phone, pattern: 'enquir|inquir|request for|RFQ|reached out|first (email|contact)', caption: "The client asks for help"}
+      - {key: scope, icon: screen, pattern: 'proposal|scope|requirements|statement of work', caption: "The scope and targets are agreed"}
+      - {key: pilot, icon: lens, pattern: 'pilot|proof of concept|PoC|go-live|went live|deployed|rollout', caption: "A pilot runs on real work"}
+      - {key: accept, icon: check, pattern: 'accept|sign-off|signed off|certificate', caption: "The result is checked and signed off"}
+      - {key: review, icon: bars, pattern: 'review|QBR|retrospective|scale', caption: "The team reviews and decides what next"}
+    annotations: []
